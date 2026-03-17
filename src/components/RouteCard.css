@@ -10,6 +10,22 @@
   animation: slideUp 0.4s ease both;
 }
 
+@media (max-width: 480px) {
+  .route-card {
+    padding: 12px;
+  }
+  .card-name {
+    font-size: 13px;
+  }
+  .card-score-ring {
+    width: 40px;
+    height: 40px;
+  }
+  .ring-number {
+    font-size: 11px;
+  }
+}
+
 .route-card:hover, .route-card.hovered {
   background: var(--bg-card-hover);
   border-color: rgba(255,255,255,0.1);

@@ -9,6 +9,7 @@ import RoutesPage from './components/RoutesPage';
 import AlertsPage from './components/AlertsPage';
 import BuddyPage from './components/BuddyPage';
 import AnalyticsPage from './components/AnalyticsPage';
+import BottomNav from './components/BottomNav';
 import ReportIncidentModal from './components/ReportIncidentModal';
 import BuddyShareModal from './components/BuddyShareModal';
 import AlertsModal from './components/AlertsModal';
@@ -79,6 +80,12 @@ export default function App() {
           {pages[activeTab]}
         </main>
       </div>
+
+      <BottomNav
+        activeTab={activeTab}
+        onTabChange={handleTabChange}
+        onReportIncident={() => setShowReport(true)}
+      />
 
       {/* Toast System */}
       <ToastSystem />

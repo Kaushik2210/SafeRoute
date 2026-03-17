@@ -19,6 +19,13 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  padding-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    padding-bottom: 72px; /* BottomNav height */
+  }
 }
 
 /* Placeholder Page */

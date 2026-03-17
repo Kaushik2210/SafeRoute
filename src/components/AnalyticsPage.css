@@ -1,10 +1,10 @@
-.analytics-page {
-  padding: 24px 28px;
-  overflow-y: auto;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
   gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .analytics-page {
+    padding: 16px 20px;
+  }
 }
 
 .ana-header {
@@ -43,6 +43,17 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 640px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 380px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .summary-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -78,6 +89,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .ana-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .chart-card {

@@ -10,6 +10,20 @@
   pointer-events: none;
 }
 
+@media (max-width: 480px) {
+  .toast-container {
+    top: auto;
+    bottom: 85px; /* Above BottomNav */
+    left: 16px;
+    right: 16px;
+  }
+  .toast {
+    min-width: unset;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
 .toast {
   display: flex;
   align-items: flex-start;
@@ -123,6 +137,28 @@
   max-height: 90vh;
   overflow-y: auto;
   width: 100%;
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .modal {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    max-height: 85vh;
+  }
+  .modal-header {
+    padding: 16px 20px 0;
+    margin-bottom: 12px;
+  }
+  .modal-body {
+    padding: 0 20px 20px;
+  }
+  .modal-footer {
+    padding: 12px 20px 20px;
+  }
 }
 
 .modal-sm { max-width: 420px; }

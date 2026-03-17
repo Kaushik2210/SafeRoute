@@ -4,6 +4,16 @@
   height: 100%;
 }
 
+@media (max-width: 768px) {
+  .alerts-page-full {
+    padding: 16px 20px;
+  }
+  .ap-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
 .ap-header {
   display: flex;
   align-items: flex-start;

@@ -36,6 +36,7 @@ export default function RoutesPage() {
   const [selectedId, setSelectedId] = useState(1);
   const [filter, setFilter] = useState('All Routes');
   const [sort, setSort] = useState('score');
+  const [viewMode, setViewMode] = useState('list'); // 'list' or 'map'
 
   const filtered = ROUTES.filter(r => {
     if (filter === 'Safe (75+)') return r.score >= 75;
@@ -53,8 +54,24 @@ export default function RoutesPage() {
 
   return (
     <div className="routes-page">
+      {/* Mobile View Toggle */}
+      <div className="mobile-view-toggle mobile-only">
+        <button 
+          className={`toggle-btn ${viewMode === 'list' ? 'active' : ''}`}
+          onClick={() => setViewMode('list')}
+        >
+          📋 List
+        </button>
+        <button 
+          className={`toggle-btn ${viewMode === 'map' ? 'active' : ''}`}
+          onClick={() => setViewMode('map')}
+        >
+          🗺️ Map
+        </button>
+      </div>
+
       {/* ===== Left Panel ===== */}
-      <div className="routes-left">
+      <div className={`routes-left ${viewMode === 'list' ? '' : 'mobile-hidden'}`}>
         {/* Stats */}
         <div className="stats-grid">
           {[
@@ -135,7 +152,7 @@ export default function RoutesPage() {
       </div>
 
       {/* ===== Right Panel: Map ===== */}
-      <div className="routes-right">
+      <div className={`routes-right ${viewMode === 'map' ? '' : 'mobile-hidden'}`}>
         <MapPanel selected={selected} allRoutes={ROUTES} />
       </div>
     </div>
